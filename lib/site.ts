@@ -1,12 +1,16 @@
 /**
- * Company and range facts are taken from AZ Instruments Catalogue v4:
- * cover, manufacturer introduction, contents, and contact pages.
+ * Company facts are taken from AZ Instruments Catalogue v4:
+ * cover, manufacturer introduction, and contact pages.
+ * Range descriptions (selectedRange, divisions) describe only the products
+ * currently listed in lib/products.ts.
  *
  * The PDF is not in this workspace. Place it at:
  * source/catalogue/AZ_Instruments_Catalogue_v4.pdf
  */
 
 export const site = {
+  /** Canonical production origin (www). Used for canonicals, sitemap, robots and JSON-LD. */
+  url: "https://www.az-instruments.com",
   name: "AZ Instruments",
   tagline: "Dental & Surgical Instruments",
   description:
@@ -38,7 +42,7 @@ export const site = {
     locationLabel: "Sialkot, Pakistan",
   },
   selectedRange:
-    "This catalogue presents a selected range of extraction forceps, elevators, Gold / DC surgical scissors and needle holders, bone files, probes, periodontal knives, orthopedic wire cutters, and orthodontic pliers and cutters.",
+    "The current catalogue lists orthodontic pliers and cutters, band, bracket and ligature instruments, bone rongeurs, bone holding forceps, bone and wire cutters, artery and hemostatic forceps, needle holders, retractors, bone curettes, tweezers, a mouth gag and a plaster cast breaker.",
   quotationNote:
     "Please use the product name shown on each page when requesting a quotation. Measurements are listed only where they were supplied with the instrument.",
   customDesign:
@@ -101,17 +105,18 @@ export const divisions = [
     index: "01",
     title: "Dental",
     summary:
-      "Extraction forceps, elevators, probes, bone files, periodontal knives, scissors and needle holders.",
+      "Tweezers, bone curettes, a bone rongeur and a mouth gag.",
   },
   {
     index: "02",
     title: "Orthopedic",
-    summary: "Pin and wire cutters and wire cutting scissors.",
+    summary:
+      "Bone rongeurs, bone holding forceps, bone and wire cutters, artery and hemostatic forceps, needle holders, retractors and a plaster cast breaker.",
   },
   {
     index: "03",
     title: "Orthodontic",
     summary:
-      "Wire cutters, bending pliers, flat nose pliers, end and side cutters, and related pliers.",
+      "Pliers and cutters, and band, bracket and ligature instruments.",
   },
 ] as const;

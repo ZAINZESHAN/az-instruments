@@ -25,7 +25,7 @@ export function ContactPageContent() {
               International buyers, distributors, and healthcare instrument businesses can contact
               AZ Instruments for product information, quotations, and business enquiries.
             </p>
-            <div className="mt-8 flex w-full min-w-0 flex-nowrap items-center justify-center gap-2">
+            <div className="mt-8 flex w-full min-w-0 flex-nowrap items-center justify-start gap-2 max-[599px]:justify-start!">
               <ButtonLink
                 href={site.whatsapp.href}
                 variant="whatsapp"

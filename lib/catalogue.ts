@@ -26,7 +26,7 @@ export const catalogueCategories: CatalogueCategory[] = [
   {
     id: "dental",
     title: "Dental Instruments",
-    summary: "Tweezers, bone curettes, and a bone rongeur from the approved photographs.",
+    summary: "Tweezers, bone curettes, a bone rongeur and a mouth gag.",
     groups: [
       {
         id: "dental-tweezers",
@@ -56,20 +56,13 @@ export const catalogueCategories: CatalogueCategory[] = [
         cataloguePage: 0,
         products: [],
       },
-      {
-        id: "dental-extraction",
-        index: 5,
-        name: "Extraction Forceps",
-        cataloguePage: 0,
-        products: [],
-      },
     ],
   },
   {
     id: "orthopedic",
     title: "Orthopedic Instruments",
     summary:
-      "Bone holding forceps, a bone cutter, rongeurs, a plaster instrument, and artery and hemostatic forceps.",
+      "Bone rongeurs, bone holding forceps, bone and wire cutters, artery and hemostatic forceps, needle holders, retractors and a plaster cast breaker.",
     groups: [
       {
         id: "orthopedic-bone-holding",
@@ -146,7 +139,7 @@ export const catalogueCategories: CatalogueCategory[] = [
   {
     id: "orthodontic",
     title: "Orthodontic Instruments",
-    summary: "Pliers and band, bracket, and ligature instruments.",
+    summary: "Orthodontic pliers and cutters, and band, bracket and ligature instruments.",
     groups: [
       {
         id: "orthodontic-pliers",

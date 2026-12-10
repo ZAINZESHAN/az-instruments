@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { catalogueCategories } from "@/lib/catalogue";
+import { getPublishedProductContent } from "@/lib/product-content";
 import {
   getCategoryTitle,
   getGroupName,
@@ -80,11 +81,16 @@ export function ProductBrowser({
               if (!normalized) {
                 return true;
               }
+              const published = getPublishedProductContent(product.slug);
               const haystack = [
                 product.name,
                 product.catalogueCode,
                 product.figure,
                 product.overview,
+                published?.introduction,
+                published?.overview,
+                published?.purpose,
+                ...(published?.alsoKnownAs ?? []),
                 getGroupName(product.groupId),
                 getCategoryTitle(product.categoryId),
                 ...product.specs.map((spec) => `${spec.label} ${spec.value}`),

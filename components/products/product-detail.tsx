@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/container";
 import { ProductCard } from "@/components/products/product-card";
 import { ButtonLink } from "@/components/ui/button-link";
 import { WhatsAppIcon } from "@/components/ui/icons";
+import { getProductContent } from "@/lib/product-content";
 import { productInquiryMessage, quoteHref, whatsappHref } from "@/lib/inquiry";
 import {
   getCategoryTitle,
@@ -12,31 +13,50 @@ import {
   type Product,
 } from "@/lib/products";
 
+function BulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-2.5 space-y-1.5">
+      {items.map((item) => (
+        <li key={item} className="flex gap-2.5 text-sm leading-5 text-navy/80">
+          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue" aria-hidden="true" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function ProductDetail({ product }: { product: Product }) {
   const related = getRelatedProducts(product);
   const categoryTitle = getCategoryTitle(product.categoryId);
   const groupName = getGroupName(product.groupId);
-  const hasDetailContent =
-    Boolean(product.overview) ||
-    product.applications.length > 0 ||
-    product.features.length > 0 ||
-    product.specs.length > 0;
+  const content = getProductContent(product.slug);
+  const published = content?.published === true ? content : null;
+
+  const summary = published?.introduction
+    ?? (product.overview ? product.overview.slice(0, 180) : null);
+  const uses = (published?.applications ?? product.applications).slice(0, 4);
+  const details = (published?.features ?? product.features).slice(0, 4);
 
   return (
     <div className="bg-white">
       <Container className="py-10 sm:py-14">
-        <p className="text-sm text-muted">
-          <Link href="/products" className="hover:text-blue">
-            Products
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <span>{categoryTitle}</span>
-          <span aria-hidden="true"> / </span>
-          <span>{groupName}</span>
-        </p>
+        <nav aria-label="Breadcrumb" className="text-sm text-muted">
+          <ol className="flex flex-wrap items-center gap-x-1">
+            <li>
+              <Link href="/products" className="hover:text-blue">
+                Products
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>{categoryTitle}</li>
+            <li aria-hidden="true">/</li>
+            <li className="text-navy/80">{groupName}</li>
+          </ol>
+        </nav>
 
-        <div className="mt-6 grid items-start gap-10 lg:grid-cols-2">
-          <div>
+        <div className="mt-6 grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
+          <div className="flex flex-col gap-3">
             <div className="overflow-hidden rounded-2xl border border-line bg-ice/50 shadow-[0_18px_40px_-28px_rgba(23,43,77,0.35)]">
               <div className="relative aspect-square">
                 <Image
@@ -50,19 +70,19 @@ export function ProductDetail({ product }: { product: Product }) {
               </div>
             </div>
             {product.images.length > 1 ? (
-              <ul className="mt-3 grid grid-cols-2 gap-3">
+              <ul className="grid grid-cols-4 gap-2 sm:grid-cols-5">
                 {product.images.slice(1).map((image) => (
                   <li
                     key={image.src}
-                    className="overflow-hidden rounded-2xl border border-line bg-ice/50"
+                    className="overflow-hidden rounded-xl border border-line bg-ice/50"
                   >
                     <div className="relative aspect-square">
                       <Image
                         src={image.src}
                         alt={image.alt}
                         fill
-                        sizes="(min-width: 1024px) 22vw, 45vw"
-                        className="object-contain p-4"
+                        sizes="120px"
+                        className="object-contain p-2"
                       />
                     </div>
                   </li>
@@ -71,90 +91,64 @@ export function ProductDetail({ product }: { product: Product }) {
             ) : null}
           </div>
 
-          <div>
+          <div className="flex flex-col">
             <p className="text-xs font-semibold tracking-[0.16em] text-blue uppercase">
               {categoryTitle}
             </p>
-            <h1 className="mt-3 type-section text-navy">
+            <h1 className="mt-2 text-[1.75rem] leading-tight font-bold tracking-tight text-navy sm:text-[2rem]">
               {product.name}
             </h1>
-            <p className="mt-3 text-base text-navy/70">{groupName}</p>
+            <p className="mt-2 text-sm text-navy/65">{groupName}</p>
             {product.catalogueCode ? (
-              <p className="mt-4 text-sm font-semibold text-navy">
+              <p className="mt-3 text-sm font-semibold text-navy">
                 Product code <span className="text-blue">{product.catalogueCode}</span>
               </p>
             ) : null}
-            {product.figure ? (
-              <p className="mt-2 text-sm text-navy/70">
-                Catalogue figure <span className="font-semibold text-navy">{product.figure}</span>
+
+            {summary ? (
+              <p className="mt-5 text-[0.95rem] leading-6 text-navy/80">{summary}</p>
+            ) : (
+              <p className="mt-5 text-[0.95rem] leading-6 text-navy/80">
+                Detailed product information for this listing is being prepared pending factory
+                confirmation. Use the product name shown here when requesting a quotation.
               </p>
+            )}
+
+            {uses.length > 0 ? (
+              <section className="mt-5">
+                <h2 className="text-sm font-bold tracking-wide text-navy uppercase">Uses</h2>
+                <BulletList items={uses} />
+              </section>
             ) : null}
 
-            {product.overview ? (
-              <>
-                <h2 className="mt-8 text-lg font-bold text-navy">Overview</h2>
-                <p className="mt-2 text-base leading-7 text-navy/80">{product.overview}</p>
-              </>
-            ) : null}
-
-            {product.applications.length > 0 ? (
-              <>
-                <h2 className="mt-8 text-lg font-bold text-navy">Primary uses</h2>
-                <ul className="mt-3 space-y-2">
-                  {product.applications.map((application) => (
-                    <li key={application} className="flex gap-3 text-sm leading-6 text-navy/80">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue" aria-hidden="true" />
-                      <span>{application}</span>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : null}
-
-            {product.features.length > 0 ? (
-              <>
-                <h2 className="mt-8 text-lg font-bold text-navy">Key design features</h2>
-                <ul className="mt-3 space-y-2">
-                  {product.features.map((feature) => (
-                    <li key={feature} className="flex gap-3 text-sm leading-6 text-navy/80">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue" aria-hidden="true" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </>
+            {details.length > 0 ? (
+              <section className="mt-5">
+                <h2 className="text-sm font-bold tracking-wide text-navy uppercase">
+                  Important details
+                </h2>
+                <BulletList items={details} />
+              </section>
             ) : null}
 
             {product.specs.length > 0 ? (
-              <>
-                <h2 className="mt-8 text-lg font-bold text-navy">Specifications</h2>
-                <p className="mt-2 text-xs leading-5 text-muted">
-                  Only details confirmed from the product photograph or AZ Instruments listing are shown.
-                </p>
-                <dl className="mt-3 divide-y divide-line border-y border-line">
+              <section className="mt-5">
+                <h2 className="text-sm font-bold tracking-wide text-navy uppercase">
+                  Specifications
+                </h2>
+                <dl className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                   {product.specs.map((spec) => (
-                    <div key={spec.label} className="grid grid-cols-[8rem_1fr] gap-3 py-3 text-sm">
-                      <dt className="font-semibold text-navy">{spec.label}</dt>
-                      <dd className="text-navy/80">{spec.value}</dd>
+                    <div key={spec.label}>
+                      <dt className="text-xs font-semibold tracking-wide text-muted uppercase">
+                        {spec.label}
+                      </dt>
+                      <dd className="mt-0.5 font-medium text-navy">{spec.value}</dd>
                     </div>
                   ))}
                 </dl>
-              </>
+              </section>
             ) : null}
 
-            {!hasDetailContent ? (
-              <p className="mt-8 text-base leading-7 text-navy/80">
-                Detailed product copy for this instrument is being prepared. Use the product name when
-                requesting a quotation.
-              </p>
-            ) : null}
-
-            <p className="mt-6 text-xs leading-5 text-muted">
-              Photograph supplied by AZ Instruments. Use the product name shown here when requesting a
-              quotation.
-            </p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={quoteHref(product)}>Request a Quote</ButtonLink>
               <ButtonLink href={whatsappHref(productInquiryMessage(product))} variant="whatsapp">
                 <WhatsAppIcon className="h-4 w-4" />
@@ -165,7 +159,7 @@ export function ProductDetail({ product }: { product: Product }) {
         </div>
 
         {related.length > 0 ? (
-          <section className="mt-16 border-t border-line pt-12">
+          <section className="mt-14 border-t border-line pt-10">
             <h2 className="type-sub text-navy">Related instruments</h2>
             <ul className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
               {related.map((item) => (

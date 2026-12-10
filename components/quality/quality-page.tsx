@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Container } from "@/components/layout/container";
+import { CertificationBadge } from "@/components/quality/certification-badge";
 import { ButtonLink } from "@/components/ui/button-link";
 import {
   HandshakeIcon,
@@ -56,16 +57,31 @@ const relationships = [
   },
 ] as const;
 
-/**
- * Replace this list when official documents are ready.
- * Add `image` and verified fields (authority, number, dates) only from the real certificate.
- */
 const certificates = [
   {
-    title: "Official Certification",
-    status: "Certificate Under Preparation",
-    description:
-      "Our certification documentation is currently being prepared for publication. Official details and supporting documents will be added once available.",
+    id: "iso-13485",
+    mark: "ISO",
+    detail: "13485",
+    caption: "CERTIFIED",
+    year: "2003",
+    label: "ISO 13485:2003 certificate",
+    title: "ISO 13485:2003",
+  },
+  {
+    id: "iso-9001",
+    mark: "ISO",
+    detail: "9001",
+    caption: "CERTIFIED",
+    year: "2008",
+    label: "ISO 9001:2008 certificate",
+    title: "ISO 9001:2008",
+  },
+  {
+    id: "ce",
+    mark: "CE",
+    caption: "CERTIFICATE",
+    label: "CE certificate",
+    title: "CE certificate",
   },
 ] as const;
 
@@ -200,26 +216,27 @@ export function QualityPageContent() {
               Certifications &amp; Documentation
             </h2>
             <p className="mt-5 text-base leading-7 text-navy/75">
-              Official certificates will be published here when the documents are ready. Nothing
-              is shown as certified until that file and its details are in place.
+              AZ Instruments holds an ISO 13485:2003 certificate, an ISO 9001:2008
+              certificate, and a CE certificate.
             </p>
           </div>
-          <ul className="mt-12 grid gap-6 lg:grid-cols-2">
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {certificates.map((certificate) => (
               <li
-                key={certificate.title}
-                className="rounded-[1.75rem] border border-line bg-white p-8 shadow-[0_16px_40px_-28px_rgba(23,43,77,0.35)] sm:p-10"
+                key={certificate.id}
+                className="flex flex-col items-center rounded-2xl border border-line bg-white px-5 py-6 text-center"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-ice">
-                  <ShieldIcon className="h-7 w-7 text-blue" />
-                </div>
-                <h3 className="mt-6 type-sub text-navy">
+                <CertificationBadge
+                  id={certificate.id}
+                  mark={certificate.mark}
+                  detail={"detail" in certificate ? certificate.detail : undefined}
+                  caption={certificate.caption}
+                  year={"year" in certificate ? certificate.year : undefined}
+                  label={certificate.label}
+                />
+                <h3 className="mt-1 text-xs font-semibold tracking-[0.14em] text-muted uppercase">
                   {certificate.title}
                 </h3>
-                <p className="mt-4 inline-flex rounded-full bg-ice px-3 py-1 text-xs font-semibold tracking-wide text-blue uppercase">
-                  {certificate.status}
-                </p>
-                <p className="mt-4 text-base leading-7 text-navy/75">{certificate.description}</p>
               </li>
             ))}
           </ul>

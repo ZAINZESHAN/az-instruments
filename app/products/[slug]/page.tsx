@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductDetail } from "@/components/products/product-detail";
 import { getProduct, products } from "@/lib/products";
+import { getProductSeo } from "@/lib/product-seo";
+import { pageSeo } from "@/lib/seo";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -18,19 +20,23 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     return { title: "Product" };
   }
   const code = product.catalogueCode ? ` (${product.catalogueCode})` : "";
+  const productSeo = getProductSeo(product.slug);
+  const title = productSeo?.title ?? product.name;
   const description =
+    productSeo?.description ??
     product.seoDescription ??
     (product.overview
       ? `${product.name}${code}. ${product.overview}`
       : `${product.name}${code} from AZ Instruments. Request a quotation with this product name.`);
+  const trimmed = description.slice(0, 160);
   return {
-    title: product.name,
-    description: description.slice(0, 160),
-    openGraph: {
-      title: `${product.name} | AZ Instruments`,
-      description: description.slice(0, 160),
-      type: "website",
-    },
+    title,
+    description: trimmed,
+    ...pageSeo({
+      title: `${title} | AZ Instruments`,
+      description: trimmed,
+      path: `/products/${product.slug}`,
+    }),
   };
 }
 
