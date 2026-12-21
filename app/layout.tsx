@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 import type { ReactNode } from "react";
+import { AnalyticsRoot } from "@/components/analytics/analytics-root";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { defaultOgImage } from "@/lib/seo";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <Footer />
+        <AnalyticsRoot />
       </body>
     </html>
   );

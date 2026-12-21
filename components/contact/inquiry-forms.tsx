@@ -6,6 +6,10 @@ import { useSearchParams } from "next/navigation";
 import { ButtonLink } from "@/components/ui/button-link";
 import { CloseIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { whatsappHref } from "@/lib/inquiry";
+import {
+  inquiryTypeFromEnquiryType,
+  trackInquirySubmitted,
+} from "@/lib/analytics/events";
 import { site } from "@/lib/site";
 import {
   ENQUIRY_TYPES,
@@ -181,6 +185,10 @@ export function ContactInquiryForm() {
     try {
       const { response, body } = await submitInquiry(parsed.data, website);
       if (response.ok && body?.ok) {
+        trackInquirySubmitted({
+          inquiryChannel: "contact_form",
+          preferredDestinationCountry: parsed.data.country,
+        });
         form.reset();
         setStatus("success");
         return;
@@ -254,6 +262,12 @@ export function ProductInquiryForm() {
     try {
       const { response, body } = await submitInquiry(parsed.data, website);
       if (response.ok && body?.ok) {
+        trackInquirySubmitted({
+          inquiryChannel: "contact_form",
+          inquiryType: inquiryTypeFromEnquiryType(parsed.data.enquiryType),
+          preferredDestinationCountry: parsed.data.country,
+          instrumentCategories: [parsed.data.category],
+        });
         form.reset();
         setStatus("success");
         return;
@@ -390,6 +404,12 @@ export function QuoteInquiryForm() {
         return;
       }
       if (response.ok && body?.ok) {
+        trackInquirySubmitted({
+          inquiryChannel: "contact_form",
+          inquiryType: "catalog_request",
+          preferredDestinationCountry: parsed.data.country,
+          instrumentCategories: [parsed.data.category],
+        });
         form.reset();
         setSentWithFile(uploaded);
         setAttachmentPending(false);

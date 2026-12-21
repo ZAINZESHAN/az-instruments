@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CatalogPageView } from "@/components/analytics/catalog-page-view";
 import { Container } from "@/components/layout/container";
 import { ProductCard } from "@/components/products/product-card";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -40,6 +41,11 @@ export function ProductDetail({ product }: { product: Product }) {
 
   return (
     <div className="bg-white">
+      <CatalogPageView
+        patternId={product.slug}
+        patternName={product.name}
+        instrumentCategory={product.categoryId}
+      />
       <Container className="py-10 sm:py-14">
         <nav aria-label="Breadcrumb" className="text-sm text-muted">
           <ol className="flex flex-wrap items-center gap-x-1">

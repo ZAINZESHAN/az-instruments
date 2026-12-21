@@ -28,3 +28,15 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Mixpanel tracking
+
+Client analytics use `mixpanel-browser`. Initialize only after cookie consent. The project is EU-resident, so `api_host` is `https://api-eu.mixpanel.com`. Token and host live in `NEXT_PUBLIC_MIXPANEL_TOKEN` and `NEXT_PUBLIC_MIXPANEL_API_HOST`.
+
+| Event | Trigger |
+| --- | --- |
+| `catalog_page_viewed` | Product detail page view |
+| `catalogue_search_performed` | Products page search, after a short pause |
+| `inquiry_submitted` | Successful contact/product/quote form, or email/WhatsApp click |
+
+Do not send names, emails, phone numbers, or message text. Quotation, sample-review, and order events are not tracked here because this website has no quotation or order workflow.

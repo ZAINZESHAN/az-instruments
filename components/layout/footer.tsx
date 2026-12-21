@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/analytics/cookie-consent";
 import { Container } from "@/components/layout/container";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { navItems, site } from "@/lib/site";
@@ -75,6 +76,7 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
+            <CookieSettingsButton className="hover:text-white" />
           </nav>
         </Container>
       </div>

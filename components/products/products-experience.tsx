@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Container } from "@/components/layout/container";
-import { ProductCard } from "@/components/products/product-card";
+import { ProductCollection } from "@/components/products/product-collection";
 import { ButtonLink } from "@/components/ui/button-link";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { brandMedia } from "@/lib/brand-media";
@@ -9,7 +9,6 @@ import { products } from "@/lib/products";
 import { site } from "@/lib/site";
 
 const heroImage = brandMedia.productsHero;
-const catalogueProducts = [...products].reverse();
 
 export function ProductsExperience() {
   return (
@@ -95,13 +94,7 @@ export function ProductsExperience() {
             </ButtonLink>
           </div>
 
-          <ul className="mt-10 grid grid-cols-1 gap-6 min-[480px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 xl:gap-7">
-            {catalogueProducts.map((product) => (
-              <li key={product.slug}>
-                <ProductCard product={product} />
-              </li>
-            ))}
-          </ul>
+          <ProductCollection />
         </Container>
       </section>
 
