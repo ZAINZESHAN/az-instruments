@@ -61,44 +61,46 @@ function HeroHighlights({ onImage }: { onImage?: boolean }) {
 function HeroCopy({ onImage }: { onImage?: boolean }) {
   return (
     <div className={onImage ? "max-w-none" : "max-w-xl lg:max-w-[34rem]"}>
-      <div className={onImage ? "max-w-[52rem]" : undefined}>
-      <p
-        className={
-          onImage
-            ? "text-xs font-semibold tracking-[0.18em] text-white/80 uppercase sm:text-sm"
-            : "text-xs font-semibold tracking-[0.18em] text-blue uppercase sm:text-sm"
-        }
-      >
-        PRECISION INSTRUMENTS. GLOBAL REACH.
-      </p>
-      <h1
-        className={
-          onImage
-            ? "mt-4 type-display text-white"
-            : "mt-4 type-display text-navy"
-        }
-      >
-        Premium Surgical &amp; Dental{" "}
-        <span className={onImage ? "text-white" : "text-blue"}>Instruments</span>
-      </h1>
-      <p
-        className={
-          onImage
-            ? "mt-5 type-lead text-white/85"
-            : "mt-5 type-lead text-navy/80"
-        }
-      >
-        Explore our range of surgical, dental and orthodontic instruments for
-        professional buyers and distributors.
-      </p>
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <ButtonLink href="/products" className="h-12 px-6">
-          Explore Our Products
-        </ButtonLink>
-        <ButtonLink href={QUOTE_FORM_HREF} variant="outline" className="h-12 bg-white px-6">
-          Request a Quote
-        </ButtonLink>
-      </div>
+      <div className={onImage ? "max-w-[40rem] lg:max-w-[42rem]" : undefined}>
+        <p
+          className={
+            onImage
+              ? "text-xs font-semibold tracking-[0.18em] text-white/80 uppercase sm:text-sm"
+              : "text-xs font-semibold tracking-[0.18em] text-blue uppercase sm:text-sm"
+          }
+        >
+          SURGICAL INSTRUMENT MANUFACTURING | SIALKOT, PAKISTAN
+        </p>
+        <h1
+          className={
+            onImage
+              ? "mt-4 type-display text-white"
+              : "mt-4 type-display text-navy"
+          }
+        >
+          Precision-Made Surgical Instruments for Professionals Worldwide.
+        </h1>
+        <p
+          className={
+            onImage
+              ? "mt-5 type-lead text-white/85"
+              : "mt-5 type-lead text-navy/80"
+          }
+        >
+          AZ Instruments is a surgical instrument manufacturing company based in
+          Sialkot, Pakistan. We specialize in dental, orthodontic, and orthopedic
+          instruments, combining skilled craftsmanship, practical manufacturing
+          expertise, and attention to detail to serve healthcare professionals,
+          distributors, and medical supply businesses worldwide.
+        </p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href={QUOTE_FORM_HREF} className="h-12 px-6">
+            Request a Quote
+          </ButtonLink>
+          <ButtonLink href="/products" variant="outline" className="h-12 bg-white px-6">
+            Explore Our Products
+          </ButtonLink>
+        </div>
       </div>
       {onImage ? (
         <div className="mt-12 hidden min-[600px]:block lg:mt-20">
@@ -111,7 +113,7 @@ function HeroCopy({ onImage }: { onImage?: boolean }) {
 
 export function Hero() {
   return (
-    <section className="relative h-[32rem] w-full overflow-hidden bg-[#042848] sm:h-[42rem] lg:h-[52rem]">
+    <section className="relative min-h-[36rem] w-full overflow-hidden bg-[#042848] sm:min-h-[44rem] lg:min-h-[52rem]">
       <div className="absolute inset-0" aria-hidden>
         <Image
           src={heroImage.src}
@@ -124,10 +126,10 @@ export function Hero() {
         />
       </div>
       <div
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 hidden lg:block"
         style={{
           background:
-            "linear-gradient(90deg, #042848 0%, #053056 20%, rgba(6,62,112,0.94) 36%, rgba(8,92,158,0.55) 50%, rgba(12,120,190,0.18) 62%, transparent 74%)",
+            "linear-gradient(90deg, #042848 0%, #053056 22%, rgba(6,62,112,0.96) 40%, rgba(8,92,158,0.62) 54%, rgba(12,120,190,0.2) 66%, transparent 78%)",
         }}
       />
       <div
@@ -148,6 +150,13 @@ export function Hero() {
           className="object-cover object-right"
         />
       </div>
+      <div
+        className="pointer-events-none absolute inset-0 lg:hidden"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(4,40,72,0.82) 0%, rgba(4,40,72,0.74) 52%, rgba(4,40,72,0.86) 100%)",
+        }}
+      />
       <div className="absolute inset-0 flex items-center">
         <div className="w-full max-w-[52rem] px-6 py-12 min-[600px]:pr-8 min-[600px]:pl-[max(1.5rem,calc((100vw-100rem)/2+1.5rem))] sm:pl-[max(2rem,calc((100vw-100rem)/2+2rem))] lg:max-w-[68rem] lg:py-0 lg:pl-[max(2.5rem,calc((100vw-100rem)/2+2.5rem))]">
           <HeroCopy onImage />

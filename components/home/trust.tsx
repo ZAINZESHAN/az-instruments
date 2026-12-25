@@ -20,7 +20,7 @@ export function Trust() {
             >
               <Icon className="h-7 w-7 shrink-0 text-blue sm:h-9 sm:w-9" />
               <div className="min-w-0 text-left">
-                <h2 className="text-left text-sm font-semibold text-navy sm:text-base">{point.title}</h2>
+                <p className="text-left text-sm font-semibold text-navy sm:text-base">{point.title}</p>
                 <p className="mt-0.5 text-left text-xs text-muted sm:text-sm">{point.text}</p>
               </div>
             </div>

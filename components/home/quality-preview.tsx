@@ -4,37 +4,44 @@ import { InspectIcon, ShieldIcon, SupportIcon } from "@/components/ui/icons";
 
 const points = [
   {
-    title: "Sialkot manufacturing base",
-    text: "Dental, orthopedic, and orthodontic instruments supplied from Sialkot, Pakistan.",
+    title: "Material and construction",
+    text: "Instrument performance depends on material selection, construction, and careful assembly.",
     icon: SupportIcon,
   },
   {
-    title: "Quality-focused process",
-    text: "Quality and manufacturing notes stay on their own pages with confirmed company information only.",
-    icon: ShieldIcon,
+    title: "Finishing and inspection",
+    text: "Finishing and inspection are part of meeting the agreed product specifications.",
+    icon: InspectIcon,
   },
   {
-    title: "Clear buyer documentation",
-    text: "Use the product name shown in the catalogue when requesting a quotation.",
-    icon: InspectIcon,
+    title: "Agreed requirements",
+    text: "The objective is to deliver instruments that meet the requirements confirmed with the buyer.",
+    icon: ShieldIcon,
   },
 ] as const;
 
 export function QualityPreview() {
   return (
-    <section className="overflow-hidden border-y border-line bg-ice">
+    <section className="overflow-hidden border-y border-line bg-white">
       <Container className="py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold tracking-[0.18em] text-blue uppercase sm:text-sm">
-            Quality &amp; Manufacturing
+            Our Manufacturing Approach
           </p>
-          <h2 className="mt-3 type-section text-navy">
-            Craftsmanship You Can Inspect
-          </h2>
+          <h2 className="mt-3 type-section text-navy">Every Detail Matters.</h2>
           <p className="mt-4 type-lead text-navy/75">
-            AZ Instruments supplies dental, orthopedic, and orthodontic instruments
-            from Sialkot. Quality and manufacturing notes stay on their own pages
-            and use confirmed company information only.
+            The performance and usability of a surgical instrument depend on more
+            than its appearance. Material selection, construction, finishing, and
+            inspection all play an important role.
+          </p>
+          <p className="mt-4 type-lead text-navy/75">
+            At AZ Instruments, we focus on careful workmanship and attention to
+            product specifications throughout the manufacturing process.
+          </p>
+          <p className="mt-4 type-lead text-navy/75">
+            From instrument construction to final finishing and inspection, our
+            objective is to deliver products that meet the agreed requirements of
+            our customers.
           </p>
         </div>
 
@@ -44,7 +51,7 @@ export function QualityPreview() {
             return (
               <li
                 key={point.title}
-                className="rounded-2xl border border-line bg-white px-6 py-7 text-left shadow-[0_16px_40px_-28px_rgba(23,43,77,0.4)]"
+                className="rounded-2xl border border-line bg-ice/60 px-6 py-7 text-left shadow-[0_16px_40px_-28px_rgba(23,43,77,0.4)]"
               >
                 <Icon className="h-8 w-8 text-blue" />
                 <h3 className="mt-4 text-lg font-bold tracking-tight text-navy">
@@ -56,8 +63,11 @@ export function QualityPreview() {
           })}
         </ul>
 
-        <div className="mt-10 flex justify-center">
-          <ButtonLink href="/quality">Explore Our Quality</ButtonLink>
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <ButtonLink href="/manufacturing">Explore Our Manufacturing Process</ButtonLink>
+          <ButtonLink href="/quality" variant="outline">
+            Quality &amp; Manufacturing
+          </ButtonLink>
         </div>
       </Container>
     </section>

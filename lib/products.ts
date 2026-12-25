@@ -567,7 +567,7 @@ export const products: Product[] = [
     categoryId: "orthodontic",
     groupId: "orthodontic-pliers",
     images: [
-      photo("Gemini_Generated_Image_bjg7d3bjg7d3bjg7.jpeg", "Bird beak pliers"),
+      photo("Gemini_Generated_Image_bjg7d3bjg7d3bjg7.jpeg", "Orthodontic bird beak pliers"),
       photo("Gemini_Generated_Image_qzxevzqzxevzqzxe.jpeg", "Bird beak pliers, additional view"),
       photo("Gemini_Generated_Image_sf7c1bsf7c1bsf7c.jpeg", "Bird beak pliers, additional view"),
       photo("Gemini_Generated_Image_kk03o8kk03o8kk03.jpeg", "Bird beak pliers, additional view"),
@@ -661,7 +661,7 @@ export const products: Product[] = [
     name: "Double Action Wire Cutter",
     categoryId: "orthopedic",
     groupId: "orthopedic-bone-cutters",
-    images: [photo("Gemini_Generated_Image_p2pmeup2pmeup2pm.jpeg", "Double action wire cutter")],
+    images: [photo("Gemini_Generated_Image_p2pmeup2pmeup2pm.jpeg", "Orthopedic double action wire cutter")],
   }),
   item({
     slug: "surgical-instrument-225ti",
@@ -691,7 +691,7 @@ export const products: Product[] = [
     categoryId: "orthodontic",
     groupId: "orthodontic-pliers",
     identificationStatus: "pending",
-    images: [photo("Gemini_Generated_Image_6yz7mt6yz7mt6yz7.jpeg", "Surgical instrument")],
+    images: [photo("Gemini_Generated_Image_6yz7mt6yz7mt6yz7.jpeg", "Orthodontic surgical instrument")],
   }),
   item({
     slug: "double-action-wire-cutter-front",
@@ -719,7 +719,7 @@ export const products: Product[] = [
     name: "Double Action Wire Cutter",
     categoryId: "orthopedic",
     groupId: "orthopedic-bone-cutters",
-    images: [photo("Gemini_Generated_Image_c6jyfpc6jyfpc6jy.jpeg", "Double action wire cutter")],
+    images: [photo("Gemini_Generated_Image_c6jyfpc6jyfpc6jy.jpeg", "Orthopedic double action wire cutter")],
   }),
   item({
     slug: "double-action-wire-cutter-side",

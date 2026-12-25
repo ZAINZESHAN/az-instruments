@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CookieSettingsButton } from "@/components/analytics/cookie-consent";
 import { Container } from "@/components/layout/container";
 import { WhatsAppIcon } from "@/components/ui/icons";
-import { navItems, site } from "@/lib/site";
+import { footerDescription, navItems, site } from "@/lib/site";
 
 const footerLinks = navItems.filter((item) => item.href !== "/downloads");
 
@@ -13,7 +13,7 @@ export function Footer() {
         <div className="md:col-span-5">
           <p className="text-2xl font-bold tracking-tight">{site.name}</p>
           <p className="mt-4 max-w-sm text-sm leading-7 text-white/72">
-            {site.description}
+            {footerDescription}
           </p>
         </div>
 

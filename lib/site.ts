@@ -65,40 +65,43 @@ export const navItems = [
 export const heroHighlights = [
   {
     title: "Sialkot, Pakistan",
-    text: "Our Manufacturing Hub",
+    text: "Instrument manufacturing base",
   },
   {
-    title: "Worldwide Supply",
-    text: "Global Distribution",
+    title: "Dental, Orthodontic, Orthopedic",
+    text: "Specialized product range",
   },
   {
-    title: "Custom Designs",
-    text: "OEM & Private Label",
+    title: "OEM & Private Label",
+    text: "Custom manufacturing enquiries",
   },
   {
-    title: "Instrument Catalogue",
-    text: "Three Categories",
+    title: "International B2B",
+    text: "Distributors and suppliers",
   },
 ] as const;
 
 export const trustPoints = [
   {
-    title: "Quality Assured",
-    text: "Reliable & consistent quality",
+    title: "Sialkot Manufacturing",
+    text: "Surgical instrument production in Pakistan",
   },
   {
-    title: "Professional Support",
-    text: "Dedicated customer service",
+    title: "Specialized Range",
+    text: "Dental, orthodontic, and orthopedic instruments",
   },
   {
-    title: "On-Time Delivery",
-    text: "Worldwide shipping",
+    title: "Custom Enquiries",
+    text: "OEM and private-label discussions",
   },
   {
-    title: "Long-Term Partnership",
-    text: "Your trusted supplier",
+    title: "B2B Partnerships",
+    text: "Support for international buyers",
   },
 ] as const;
+
+export const footerDescription =
+  "AZ Instruments is a surgical instrument manufacturer based in Sialkot, Pakistan, specializing in dental, orthodontic, and orthopedic instruments. We welcome international B2B enquiries for surgical instruments, custom manufacturing, OEM production, and private-label solutions.";
 
 export const divisions = [
   {

@@ -6,7 +6,7 @@
 export const brandMedia = {
   homeHero: {
     src: "/brand/Surgical Instruments on Blue Medical Banner.png",
-    alt: "Surgical and dental instruments displayed with a world map and clinical background",
+    alt: "Surgical instrument manufacturing in Sialkot",
     width: 1672,
     height: 941,
   },
@@ -24,7 +24,7 @@ export const brandMedia = {
   },
   whyAz: {
     src: "/brand/Gemini_Generated_Image_mgouzomgouzomgou.jpeg",
-    alt: "Surgical and dental instruments arranged for inspection in a manufacturing workspace",
+    alt: "Custom OEM surgical instrument manufacturing",
     width: 1408,
     height: 768,
   },
