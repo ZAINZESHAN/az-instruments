@@ -20,12 +20,12 @@ export const site = {
     line2: "Sialkot 51310, Pakistan",
   },
   phones: [
+    { display: "+92 3406650145", href: "tel:+923406650145" },
     { display: "+92 3092140037", href: "tel:+923092140037" },
-    { display: "+92 3066105530", href: "tel:+923066105530" },
   ],
   whatsapp: {
-    display: "+92 3092140037",
-    href: "https://wa.me/923092140037",
+    display: "+92 3406650145",
+    href: "https://wa.me/923406650145",
   },
   email: {
     display: "azinstruments.official@gmail.com",

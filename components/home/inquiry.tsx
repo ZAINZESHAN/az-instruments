@@ -22,8 +22,8 @@ export function Inquiry() {
               <WhatsAppIcon className="h-4 w-4" />
               WhatsApp {site.whatsapp.display}
             </ButtonLink>
-            <ButtonLink href={site.phones[1].href} variant="outline">
-              Call {site.phones[1].display}
+            <ButtonLink href={site.phones[0].href} variant="outline">
+              Call {site.phones[0].display}
             </ButtonLink>
           </div>
         </div>
