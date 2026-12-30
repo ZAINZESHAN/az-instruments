@@ -1,20 +1,43 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ProductCard } from "@/components/products/product-card";
 import { CONSENT_EVENT } from "@/lib/analytics/consent";
 import { trackCatalogueSearchPerformed } from "@/lib/analytics/events";
-import { getCategoryTitle, products, type ProductCategoryId } from "@/lib/products";
+import {
+  getCatalogueListingProducts,
+  getCategoryTitle,
+  getPlierProducts,
+  isPlierProduct,
+  type ProductCategoryId,
+} from "@/lib/products";
 
-const catalogueProducts = [...products].reverse();
+type CollectionFilter = ProductCategoryId | "pliers" | "all";
 
-function matchesQuery(product: (typeof products)[number], query: string) {
+const catalogueProducts = getCatalogueListingProducts();
+const plierProducts = getPlierProducts();
+
+function categoryFromSearch(value: string | null): CollectionFilter {
+  if (
+    value === "dental" ||
+    value === "orthopedic" ||
+    value === "orthodontic" ||
+    value === "pliers"
+  ) {
+    return value;
+  }
+  return "all";
+}
+
+function matchesQuery(product: (typeof catalogueProducts)[number], query: string) {
   const haystack = [
     product.name,
     product.slug,
     product.catalogueCode,
     product.overview,
     getCategoryTitle(product.categoryId),
+    isPlierProduct(product) ? "Pliers" : "",
   ]
     .filter(Boolean)
     .join(" ")
@@ -24,13 +47,33 @@ function matchesQuery(product: (typeof products)[number], query: string) {
 }
 
 export function ProductCollection() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<ProductCategoryId | "all">("all");
+  const category = categoryFromSearch(searchParams.get("category"));
+
+  function setCategory(next: CollectionFilter) {
+    const params = new URLSearchParams(searchParams.toString());
+    if (next === "all") {
+      params.delete("category");
+    } else {
+      params.set("category", next);
+    }
+    const queryString = params.toString();
+    const hash = window.location.hash;
+    router.replace(
+      `${pathname}${queryString ? `?${queryString}` : ""}${hash}`,
+      { scroll: false },
+    );
+  }
 
   const visibleProducts = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    return catalogueProducts.filter((product) => {
-      if (category !== "all" && product.categoryId !== category) {
+    const source = category === "pliers" ? plierProducts : catalogueProducts;
+
+    return source.filter((product) => {
+      if (category !== "all" && category !== "pliers" && product.categoryId !== category) {
         return false;
       }
       if (!normalized) {
@@ -89,6 +132,7 @@ export function ProductCollection() {
               ["dental", "Dental"],
               ["orthopedic", "Orthopedic"],
               ["orthodontic", "Orthodontic"],
+              ["pliers", "Pliers"],
             ] as const
           ).map(([id, label]) => (
             <button

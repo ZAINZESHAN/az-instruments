@@ -15,10 +15,23 @@ export type ProductCategoryId = "dental" | "orthopedic" | "orthodontic";
 
 export type ProductIdentificationStatus = "verified" | "pending";
 
+/**
+ * Catalogue view roles for product photographs.
+ * Use "front", "side" and "packaging" when those original photos are added.
+ * Extra unlabeled views stay as "additional" so existing one-image products keep working.
+ */
+export type ProductImageView = "front" | "side" | "packaging" | "additional";
+
 export type ProductImage = {
   src: string;
   alt: string;
   kind: "factory";
+  view?: ProductImageView;
+};
+
+export type ProductPhotoInput = {
+  file: string;
+  alt: string;
 };
 
 export type ProductSpec = {
@@ -51,12 +64,137 @@ export type Product = {
   identificationStatus: ProductIdentificationStatus;
 };
 
-function photo(file: string, alt: string): ProductImage {
+function photo(file: string, alt: string, view?: ProductImageView): ProductImage {
   return {
     src: `/images/${encodeURIComponent(file)}`,
     alt,
     kind: "factory",
+    ...(view ? { view } : {}),
   };
+}
+
+/**
+ * Build a product image list for the standard three catalogue views.
+ * Include only original photographs that already exist in public/images.
+ *
+ * Example:
+ * images: productViews({
+ *   front: { file: "Instrument 0211.jpg", alt: "Instrument, front view" },
+ *   side: { file: "Instrument side.jpg", alt: "Instrument, side view" },
+ *   packaging: { file: "Instrument packaging.jpg", alt: "Instrument packaging" },
+ * }),
+ */
+export function productViews(views: {
+  front: ProductPhotoInput;
+  side?: ProductPhotoInput;
+  packaging?: ProductPhotoInput;
+  additional?: ProductPhotoInput[];
+}): ProductImage[] {
+  const images: ProductImage[] = [photo(views.front.file, views.front.alt, "front")];
+  if (views.side) {
+    images.push(photo(views.side.file, views.side.alt, "side"));
+  }
+  if (views.packaging) {
+    images.push(photo(views.packaging.file, views.packaging.alt, "packaging"));
+  }
+  for (const extra of views.additional ?? []) {
+    images.push(photo(extra.file, extra.alt, "additional"));
+  }
+  return images;
+}
+
+const VIEW_ORDER: ProductImageView[] = ["front", "side", "packaging", "additional"];
+
+export function normalizeProductImages(images: ProductImage[]): ProductImage[] {
+  const labeled = images.map((image, index) => ({
+    ...image,
+    view: image.view ?? (index === 0 ? "front" : "additional"),
+  }));
+
+  return [...labeled].sort((a, b) => {
+    const aIndex = VIEW_ORDER.indexOf(a.view ?? "additional");
+    const bIndex = VIEW_ORDER.indexOf(b.view ?? "additional");
+    return aIndex - bIndex;
+  });
+}
+
+export function getProductImageViewLabel(view?: ProductImageView) {
+  switch (view) {
+    case "side":
+      return "Side view";
+    case "packaging":
+      return "Packaging";
+    case "additional":
+      return "Additional view";
+    case "front":
+    default:
+      return "Front view";
+  }
+}
+
+export function getProductGalleryImages(product: Product): ProductImage[] {
+  return normalizeProductImages(product.images);
+}
+
+export function hasCatalogueGalleryViews(product: Product) {
+  return product.images.some(
+    (image) => image.view === "side" || image.view === "packaging",
+  );
+}
+
+/**
+ * Dedicated Pliers catalogue view.
+ * Temporary names 1–11 match the supplied photo sets 1.1–11.3.
+ * Each product keeps its own three images: .3 front, .2 side, .1 packaging.
+ */
+export const plierProductSlugs = [
+  "pliers-1",
+  "pliers-2",
+  "pliers-3",
+  "pliers-4",
+  "pliers-5",
+  "pliers-6",
+  "pliers-7",
+  "pliers-8",
+  "pliers-9",
+  "pliers-10",
+  "pliers-11",
+] as const;
+
+/** Homepage selection drawn from the existing Pliers catalogue records. */
+export const featuredPlierSlugs = [
+  "pliers-1",
+  "pliers-4",
+  "pliers-7",
+  "pliers-10",
+] as const;
+
+export const PLIERS_COLLECTION_HREF = "/products?category=pliers#product-collection";
+
+const plierSlugSet = new Set<string>(plierProductSlugs);
+
+export function isPlierProduct(product: Pick<Product, "slug">) {
+  return plierSlugSet.has(product.slug);
+}
+
+export function getPlierProducts() {
+  return plierProductSlugs
+    .map((slug) => products.find((product) => product.slug === slug))
+    .filter((product): product is Product => Boolean(product));
+}
+
+export function getFeaturedPlierProducts() {
+  return featuredPlierSlugs
+    .map((slug) => products.find((product) => product.slug === slug))
+    .filter((product): product is Product => Boolean(product));
+}
+
+export function getCatalogueListingProducts() {
+  const pliers = getPlierProducts();
+  const remaining = [...products]
+    .reverse()
+    .filter((product) => !isPlierProduct(product));
+  return [...pliers, ...remaining];
 }
 
 type Draft = {
@@ -76,13 +214,14 @@ type Draft = {
 };
 
 function item(draft: Draft): Product {
+  const images = normalizeProductImages(draft.images);
   return {
     slug: draft.slug,
     name: draft.name,
     categoryId: draft.categoryId,
     groupId: draft.groupId,
-    image: draft.images[0],
-    images: draft.images,
+    image: images.find((image) => image.view === "front") ?? images[0],
+    images,
     catalogueCode: draft.catalogueCode,
     figure: draft.figure,
     overview: draft.overview ?? "",
@@ -94,7 +233,33 @@ function item(draft: Draft): Product {
   };
 }
 
+function numberedPlier(n: number): Product {
+  const id = String(n);
+  return item({
+    slug: `pliers-${id}`,
+    name: id,
+    categoryId: "orthodontic",
+    groupId: "orthodontic-pliers",
+    images: productViews({
+      front: { file: `${id}.3.jpeg`, alt: `${id}.3` },
+      side: { file: `${id}.2.jpeg`, alt: `${id}.2` },
+      packaging: { file: `${id}.1.jpeg`, alt: `${id}.1` },
+    }),
+  });
+}
+
 export const products: Product[] = [
+  numberedPlier(1),
+  numberedPlier(2),
+  numberedPlier(3),
+  numberedPlier(4),
+  numberedPlier(5),
+  numberedPlier(6),
+  numberedPlier(7),
+  numberedPlier(8),
+  numberedPlier(9),
+  numberedPlier(10),
+  numberedPlier(11),
   item({
     slug: "bainbridge-artery-forceps-straight",
     name: "Bainbridge Artery Forceps (Straight)",
@@ -566,12 +731,20 @@ export const products: Product[] = [
     name: "Bird Beak Pliers",
     categoryId: "orthodontic",
     groupId: "orthodontic-pliers",
-    images: [
-      photo("Gemini_Generated_Image_bjg7d3bjg7d3bjg7.jpeg", "Orthodontic bird beak pliers"),
-      photo("Gemini_Generated_Image_qzxevzqzxevzqzxe.jpeg", "Bird beak pliers, additional view"),
-      photo("Gemini_Generated_Image_sf7c1bsf7c1bsf7c.jpeg", "Bird beak pliers, additional view"),
-      photo("Gemini_Generated_Image_kk03o8kk03o8kk03.jpeg", "Bird beak pliers, additional view"),
-    ],
+    images: productViews({
+      front: {
+        file: "Bird Beak Pliers Front.jpg",
+        alt: "Bird beak pliers, front view",
+      },
+      side: {
+        file: "Bird Beak Pliers Side.jpg",
+        alt: "Bird beak pliers, side view",
+      },
+      packaging: {
+        file: "Bird Beak Pliers Packaging.jpg",
+        alt: "Bird beak pliers packaging",
+      },
+    }),
   }),
   item({
     slug: "posterior-band-removing-pliers",
@@ -826,6 +999,26 @@ for (const product of products) {
   }
   if (product.images.length === 0) {
     throw new Error(`Product has no image: ${product.slug}`);
+  }
+  for (const view of ["front", "side", "packaging"] as const) {
+    const count = product.images.filter((image) => image.view === view).length;
+    if (count > 1) {
+      throw new Error(`Product ${product.slug} has more than one ${view} image`);
+    }
+  }
+}
+
+if (plierProductSlugs.length !== 11) {
+  throw new Error(`Expected 11 plier products, found ${plierProductSlugs.length}`);
+}
+for (const slug of plierProductSlugs) {
+  if (!slugs.has(slug)) {
+    throw new Error(`Unknown plier product slug: ${slug}`);
+  }
+}
+for (const slug of featuredPlierSlugs) {
+  if (!plierSlugSet.has(slug)) {
+    throw new Error(`Unknown featured plier slug: ${slug}`);
   }
 }
 

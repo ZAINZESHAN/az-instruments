@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Suspense } from "react";
 import { Container } from "@/components/layout/container";
 import { ProductCollection } from "@/components/products/product-collection";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -94,7 +95,13 @@ export function ProductsExperience() {
             </ButtonLink>
           </div>
 
-          <ProductCollection />
+          <Suspense
+            fallback={
+              <p className="mt-8 text-sm text-muted">Loading instruments…</p>
+            }
+          >
+            <ProductCollection />
+          </Suspense>
         </Container>
       </section>
 

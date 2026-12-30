@@ -6,6 +6,7 @@ import { FeaturedInstruments } from "@/components/home/featured-instruments";
 import { Hero } from "@/components/home/hero";
 import { OemPreview } from "@/components/home/oem-preview";
 import { PartnershipPreview } from "@/components/home/partnership-preview";
+import { PliersCollection } from "@/components/home/pliers-collection";
 import { QualityPreview } from "@/components/home/quality-preview";
 import { Trust } from "@/components/home/trust";
 import { WhyAz } from "@/components/home/why-az";
@@ -41,6 +42,7 @@ export default function Home() {
     <>
       <OrganizationJsonLd />
       <Hero />
+      <PliersCollection />
       <Trust />
       <CategoryPreview />
       <FeaturedInstruments />

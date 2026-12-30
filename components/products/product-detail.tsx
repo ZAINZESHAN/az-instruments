@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CatalogPageView } from "@/components/analytics/catalog-page-view";
 import { Container } from "@/components/layout/container";
 import { ProductCard } from "@/components/products/product-card";
+import { ProductGallery } from "@/components/products/product-gallery";
 import { ButtonLink } from "@/components/ui/button-link";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { getProductContent } from "@/lib/product-content";
@@ -10,9 +11,50 @@ import { productInquiryMessage, quoteHref, whatsappHref } from "@/lib/inquiry";
 import {
   getCategoryTitle,
   getGroupName,
+  getProductGalleryImages,
   getRelatedProducts,
+  hasCatalogueGalleryViews,
   type Product,
 } from "@/lib/products";
+
+function ExistingProductImages({ product }: { product: Product }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="overflow-hidden rounded-2xl border border-line bg-ice/50 shadow-[0_18px_40px_-28px_rgba(23,43,77,0.35)]">
+        <div className="relative aspect-square">
+          <Image
+            src={product.image.src}
+            alt={product.image.alt}
+            fill
+            priority
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            className="object-contain p-8 sm:p-12"
+          />
+        </div>
+      </div>
+      {product.images.length > 1 ? (
+        <ul className="grid grid-cols-4 gap-2 sm:grid-cols-5">
+          {product.images.slice(1).map((image) => (
+            <li
+              key={image.src}
+              className="overflow-hidden rounded-xl border border-line bg-ice/50"
+            >
+              <div className="relative aspect-square">
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes="120px"
+                  className="object-contain p-2"
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
 
 function BulletList({ items }: { items: string[] }) {
   return (
@@ -62,40 +104,14 @@ export function ProductDetail({ product }: { product: Product }) {
         </nav>
 
         <div className="mt-6 grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
-          <div className="flex flex-col gap-3">
-            <div className="overflow-hidden rounded-2xl border border-line bg-ice/50 shadow-[0_18px_40px_-28px_rgba(23,43,77,0.35)]">
-              <div className="relative aspect-square">
-                <Image
-                  src={product.image.src}
-                  alt={product.image.alt}
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-contain p-8 sm:p-12"
-                />
-              </div>
-            </div>
-            {product.images.length > 1 ? (
-              <ul className="grid grid-cols-4 gap-2 sm:grid-cols-5">
-                {product.images.slice(1).map((image) => (
-                  <li
-                    key={image.src}
-                    className="overflow-hidden rounded-xl border border-line bg-ice/50"
-                  >
-                    <div className="relative aspect-square">
-                      <Image
-                        src={image.src}
-                        alt={image.alt}
-                        fill
-                        sizes="120px"
-                        className="object-contain p-2"
-                      />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
+          {hasCatalogueGalleryViews(product) ? (
+            <ProductGallery
+              images={getProductGalleryImages(product)}
+              productName={product.name}
+            />
+          ) : (
+            <ExistingProductImages product={product} />
+          )}
 
           <div className="flex flex-col">
             <p className="text-xs font-semibold tracking-[0.16em] text-blue uppercase">

@@ -290,6 +290,39 @@ const seo: Record<string, ProductSeo> = {
   "surgical-instrument-6yz7mt": {
     description: `Surgical instrument listing from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
   },
+  "pliers-1": {
+    description: `Pliers listing 1 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+  },
+  "pliers-2": {
+    description: `Pliers listing 2 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+  },
+  "pliers-3": {
+    description: `Pliers listing 3 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+  },
+  "pliers-4": {
+    description: `Pliers listing 4 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+  },
+  "pliers-5": {
+    description: `Pliers listing 5 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+  },
+  "pliers-6": {
+    description: `Pliers listing 6 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+  },
+  "pliers-7": {
+    description: `Pliers listing 7 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+  },
+  "pliers-8": {
+    description: `Pliers listing 8 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+  },
+  "pliers-9": {
+    description: `Pliers listing 9 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+  },
+  "pliers-10": {
+    description: `Pliers listing 10 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+  },
+  "pliers-11": {
+    description: `Pliers listing 11 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+  },
 };
 
 for (const product of products) {

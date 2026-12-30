@@ -40,5 +40,49 @@ export const pendingContent = {
   "surgical-instrument-6yz7mt": {
     published: false,
     pendingReason: "Website name is a placeholder (identificationStatus pending). Exact pattern not confirmed; also featured on the home page.",
-  }
+  },
+  "pliers-1": {
+    published: false,
+    pendingReason: "Temporary catalogue name 1. Original instrument name will be updated later.",
+  },
+  "pliers-2": {
+    published: false,
+    pendingReason: "Temporary catalogue name 2. Original instrument name will be updated later.",
+  },
+  "pliers-3": {
+    published: false,
+    pendingReason: "Temporary catalogue name 3. Original instrument name will be updated later.",
+  },
+  "pliers-4": {
+    published: false,
+    pendingReason: "Temporary catalogue name 4. Original instrument name will be updated later.",
+  },
+  "pliers-5": {
+    published: false,
+    pendingReason: "Temporary catalogue name 5. Original instrument name will be updated later.",
+  },
+  "pliers-6": {
+    published: false,
+    pendingReason: "Temporary catalogue name 6. Original instrument name will be updated later.",
+  },
+  "pliers-7": {
+    published: false,
+    pendingReason: "Temporary catalogue name 7. Original instrument name will be updated later.",
+  },
+  "pliers-8": {
+    published: false,
+    pendingReason: "Temporary catalogue name 8. Original instrument name will be updated later.",
+  },
+  "pliers-9": {
+    published: false,
+    pendingReason: "Temporary catalogue name 9. Original instrument name will be updated later.",
+  },
+  "pliers-10": {
+    published: false,
+    pendingReason: "Temporary catalogue name 10. Original instrument name will be updated later.",
+  },
+  "pliers-11": {
+    published: false,
+    pendingReason: "Temporary catalogue name 11. Original instrument name will be updated later.",
+  },
 } as const satisfies ProductContentMap;
