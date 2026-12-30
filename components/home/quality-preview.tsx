@@ -4,44 +4,36 @@ import { InspectIcon, ShieldIcon, SupportIcon } from "@/components/ui/icons";
 
 const points = [
   {
-    title: "Material and construction",
-    text: "Instrument performance depends on material selection, construction, and careful assembly.",
+    title: "Finishing and detail",
+    text: "Instruments are prepared with attention to how the working ends, joints, and handles are finished before they are offered to a buyer.",
     icon: SupportIcon,
   },
   {
-    title: "Finishing and inspection",
-    text: "Finishing and inspection are part of meeting the agreed product specifications.",
+    title: "Inspection before supply",
+    text: "Finished instruments are looked over against the agreed pattern and any notes confirmed for the order.",
     icon: InspectIcon,
   },
   {
     title: "Agreed requirements",
-    text: "The objective is to deliver instruments that meet the requirements confirmed with the buyer.",
+    text: "Where a buyer provides a drawing, sample, or written specification, that requirement is the reference for the work.",
     icon: ShieldIcon,
   },
 ] as const;
 
 export function QualityPreview() {
   return (
-    <section className="overflow-hidden border-y border-line bg-white">
+    <section className="overflow-hidden bg-white">
       <Container className="py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold tracking-[0.18em] text-blue uppercase sm:text-sm">
-            Our Manufacturing Approach
+            Quality
           </p>
-          <h2 className="mt-3 type-section text-navy">Every Detail Matters.</h2>
+          <h2 className="mt-3 type-section text-navy">
+            Our Commitment to Quality
+          </h2>
           <p className="mt-4 type-lead text-navy/75">
-            The performance and usability of a surgical instrument depend on more
-            than its appearance. Material selection, construction, finishing, and
-            inspection all play an important role.
-          </p>
-          <p className="mt-4 type-lead text-navy/75">
-            At AZ Instruments, we focus on careful workmanship and attention to
-            product specifications throughout the manufacturing process.
-          </p>
-          <p className="mt-4 type-lead text-navy/75">
-            From instrument construction to final finishing and inspection, our
-            objective is to deliver products that meet the agreed requirements of
-            our customers.
+            Quality is treated as a check against the pattern, finish, and
+            requirements confirmed with the buyer.
           </p>
         </div>
 
@@ -63,11 +55,8 @@ export function QualityPreview() {
           })}
         </ul>
 
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <ButtonLink href="/manufacturing">Explore Our Manufacturing Process</ButtonLink>
-          <ButtonLink href="/quality" variant="outline">
-            Quality &amp; Manufacturing
-          </ButtonLink>
+        <div className="mt-10 flex justify-center">
+          <ButtonLink href="/quality">Quality &amp; Commitment</ButtonLink>
         </div>
       </Container>
     </section>

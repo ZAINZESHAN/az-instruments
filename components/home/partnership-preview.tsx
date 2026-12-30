@@ -10,17 +10,16 @@ export function PartnershipPreview() {
             Work With Us
           </p>
           <h2 className="mt-3 type-section text-navy">
-            Building Reliable Partnerships Across Global Markets.
+            Building Long-Term Business Relationships
           </h2>
           <p className="mt-4 type-lead text-navy/75">
-            We aim to work with international distributors, wholesalers,
-            importers, dental suppliers, and medical instrument businesses
-            seeking a manufacturing partner in Pakistan.
+            AZ Instruments works with international distributors, importers,
+            wholesalers, and medical supply businesses seeking a manufacturing
+            partner in Sialkot, Pakistan.
           </p>
           <p className="mt-4 type-lead text-navy/75">
-            Whether you need standard instruments, bulk manufacturing, OEM
-            production, or a custom instrument concept, we welcome the
-            opportunity to understand your requirements.
+            Standard catalogue instruments, bulk orders, and custom requirements
+            can all start with a clear product enquiry.
           </p>
           <div className="mt-8 flex justify-center">
             <ButtonLink href="/contact">Become a Business Partner</ButtonLink>

@@ -78,7 +78,7 @@ function HeroCopy({ onImage }: { onImage?: boolean }) {
               : "mt-4 type-display text-navy"
           }
         >
-          Precision-Made Surgical Instruments for Professionals Worldwide.
+          Precision Surgical Instruments, Crafted in Sialkot, Pakistan.
         </h1>
         <p
           className={
@@ -87,11 +87,8 @@ function HeroCopy({ onImage }: { onImage?: boolean }) {
               : "mt-5 type-lead text-navy/80"
           }
         >
-          AZ Instruments is a surgical instrument manufacturing company based in
-          Sialkot, Pakistan. We specialize in dental, orthodontic, and orthopedic
-          instruments, combining skilled craftsmanship, practical manufacturing
-          expertise, and attention to detail to serve healthcare professionals,
-          distributors, and medical supply businesses worldwide.
+          Dental, orthodontic, and orthopedic instruments for distributors,
+          importers, and medical supply businesses worldwide.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href={QUOTE_FORM_HREF} className="h-12 px-6">

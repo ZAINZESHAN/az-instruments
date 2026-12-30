@@ -22,7 +22,7 @@ export function FeaturedInstruments() {
               Catalogue Selection
             </p>
             <h2 className="mt-3 type-section text-navy">
-              Featured Dental, Orthodontic, and Orthopedic Instruments
+              Selected Instruments from Our Catalogue
             </h2>
           </div>
           <ButtonLink href="/products" variant="outline" className="shrink-0">

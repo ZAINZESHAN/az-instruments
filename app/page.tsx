@@ -4,6 +4,7 @@ import { CategoryPreview } from "@/components/home/category-preview";
 import { EnquiryCta } from "@/components/home/enquiry-cta";
 import { FeaturedInstruments } from "@/components/home/featured-instruments";
 import { Hero } from "@/components/home/hero";
+import { ManufacturingPreview } from "@/components/home/manufacturing-preview";
 import { OemPreview } from "@/components/home/oem-preview";
 import { PartnershipPreview } from "@/components/home/partnership-preview";
 import { PliersCollection } from "@/components/home/pliers-collection";
@@ -42,14 +43,15 @@ export default function Home() {
     <>
       <OrganizationJsonLd />
       <Hero />
-      <PliersCollection />
       <Trust />
+      <PliersCollection />
       <CategoryPreview />
       <FeaturedInstruments />
       <AboutPreview />
       <WhyAz />
-      <OemPreview />
+      <ManufacturingPreview />
       <QualityPreview />
+      <OemPreview />
       <PartnershipPreview />
       <EnquiryCta />
     </>

@@ -27,24 +27,20 @@ export function OemPreview() {
               Your Brand. Our Manufacturing.
             </p>
             <h2 className="mt-3 type-section text-navy">
-              Custom Surgical Instrument Manufacturing for Your Business.
+              Custom Instruments &amp; Private Label Solutions
             </h2>
             <p className="mt-4 type-lead text-navy/75">
-              Looking to develop your own range of surgical or dental instruments?
+              OEM and private-label enquiries can start from a catalogue pattern
+              or from your drawing, sample, or specification.
             </p>
             <p className="mt-4 type-lead text-navy/75">
-              AZ Instruments welcomes OEM and private-label manufacturing
-              enquiries from distributors, wholesalers, medical supply companies,
-              and established brands.
-            </p>
-            <p className="mt-4 type-lead text-navy/75">
-              Share your product specifications, reference samples, drawings, or
-              design requirements. Our team can discuss manufacturing
-              possibilities and help define the next steps.
+              Share the product details you already have, and the requirement
+              can be discussed before a quotation.
             </p>
             <div className="mt-8">
-              <ButtonLink href="/oem">Discuss Your Project</ButtonLink>
+              <ButtonLink href="/oem">Discuss Your OEM Project</ButtonLink>
             </div>
+
           </div>
         </div>
       </Container>

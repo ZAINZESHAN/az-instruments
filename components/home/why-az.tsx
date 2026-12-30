@@ -3,24 +3,24 @@ import { BookIcon, GearIcon, PinIcon, ShieldIcon } from "@/components/ui/icons";
 
 const benefits = [
   {
-    title: "Sialkot Manufacturing Expertise",
-    text: "Located in Sialkot, Pakistan, a well-established center for surgical and medical instrument manufacturing.",
-    icon: PinIcon,
-  },
-  {
-    title: "Specialized Product Range",
-    text: "Focused on dental, orthodontic, and orthopedic instruments, including pliers and cutters.",
+    title: "Catalogue Clarity",
+    text: "Each listed pattern is shown under its product name and photograph, so buyers can enquire against a specific instrument.",
     icon: BookIcon,
   },
   {
-    title: "Custom Manufacturing",
-    text: "We welcome enquiries for custom instrument designs, product specifications, and manufacturing requirements.",
+    title: "Custom Manufacturing Enquiries",
+    text: "A drawing, sample, or written specification can be discussed before a quotation is prepared.",
     icon: GearIcon,
   },
   {
-    title: "Attention to Quality",
-    text: "We emphasize workmanship, finishing, inspection, and attention to agreed product specifications.",
+    title: "Attention to Finishing",
+    text: "Jaws, tips, joints, handles, and finish are reviewed against the pattern shown to the buyer.",
     icon: ShieldIcon,
+  },
+  {
+    title: "Direct B2B Communication",
+    text: "Product, quantity, and specification questions are handled directly with distributors and professional buyers.",
+    icon: PinIcon,
   },
 ] as const;
 
@@ -33,11 +33,11 @@ export function WhyAz() {
             The AZ Advantage
           </p>
           <h2 className="mt-3 type-section text-navy">
-            Manufacturing Expertise. Attention to Every Detail.
+            Why Partner with AZ Instruments?
           </h2>
           <p className="mt-4 type-lead text-navy/75">
-            We understand that professional instruments require careful
-            manufacturing, suitable materials, and attention to finishing.
+            Practical support for buyers who need named instruments, clear
+            quotations, and a direct manufacturing contact in Sialkot.
           </p>
         </div>
 

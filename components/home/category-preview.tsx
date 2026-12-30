@@ -34,12 +34,11 @@ export function CategoryPreview() {
             Our Product Range
           </p>
           <h2 className="mt-3 type-section text-navy">
-            Specialized Instruments for Medical and Dental Professionals.
+            Explore Our Instrument Range
           </h2>
           <p className="mt-4 type-lead text-navy/75">
-            Explore our range of precision-manufactured instruments developed for
-            professional applications across dental, orthodontic, and orthopedic
-            fields.
+            Browse dental, orthodontic, and orthopedic instruments from the
+            current catalogue.
           </p>
         </div>
         <ul className="mt-10 grid gap-6 md:grid-cols-3 md:gap-7">
@@ -48,7 +47,7 @@ export function CategoryPreview() {
             return (
               <li key={category.id}>
                 <Link
-                  href="/products#product-collection"
+                  href={`/products?category=${category.id}#product-collection`}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_12px_36px_-26px_rgba(23,43,77,0.5)] transition duration-200 hover:-translate-y-0.5 hover:border-blue/45 hover:shadow-[0_20px_44px_-26px_rgba(23,105,255,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
                 >
                   <div className="relative aspect-[5/4] bg-ice/70">

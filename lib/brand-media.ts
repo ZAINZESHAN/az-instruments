@@ -7,8 +7,8 @@ export const brandMedia = {
   homeHero: {
     src: "/brand/Surgical Instruments on Blue Medical Banner.png",
     alt: "Surgical instrument manufacturing in Sialkot",
-    width: 1672,
-    height: 941,
+    width: 2688,
+    height: 1512,
   },
   productsHero: {
     src: "/brand/Blue Dental Instruments Showcase.png",

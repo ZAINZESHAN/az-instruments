@@ -15,24 +15,16 @@ export function AboutPreview() {
               Who We Are
             </p>
             <h2 className="mt-3 type-section text-white">
-              Your Manufacturing Partner for Surgical Instruments.
+              Your Surgical Instrument Partner in Sialkot
             </h2>
             <p className="mt-4 type-lead text-white/80">
-              Based in Sialkot, Pakistan, AZ Instruments focuses on the
-              manufacturing of surgical, dental, orthodontic, and orthopedic
-              instruments.
+              AZ Instruments is based in Sialkot, Pakistan, and supplies dental,
+              orthodontic, and orthopedic instruments to international buyers.
             </p>
             <p className="mt-4 type-lead text-white/80">
-              We work with businesses looking for a manufacturing partner who
-              understands instrument design, product requirements, and the
-              importance of consistent workmanship. From standard instrument
-              requirements to custom product enquiries, we aim to provide
-              practical manufacturing solutions for international buyers.
-            </p>
-            <p className="mt-4 type-lead text-white/80">
-              Our focus is simple: understand the requirement, pay attention to
-              the details, and deliver instruments that meet the agreed
-              specifications.
+              Distributors and medical supply businesses can review catalogue
+              patterns, request a quotation, or enquire about an instrument made
+              to a drawing, sample, or specification.
             </p>
             <Link
               href="/about"

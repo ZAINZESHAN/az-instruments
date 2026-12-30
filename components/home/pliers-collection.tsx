@@ -55,12 +55,11 @@ export function PliersCollection() {
               Featured Collection
             </p>
             <h2 id="pliers-collection-heading" className="mt-3 type-section text-navy">
-              Pliers Collection
+              Precision Pliers for Professional Applications
             </h2>
             <p className="mt-4 type-lead text-navy/75">
-              AZ Instruments presents eleven pliers from the current catalogue.
-              Each instrument is shown with its approved front, side, and
-              packaging photographs for professional review.
+              Review selected pliers from the current catalogue, shown with
+              their approved product photographs.
             </p>
             <div className="mt-8">
               <ButtonLink href={PLIERS_COLLECTION_HREF} className="h-12 px-6">
