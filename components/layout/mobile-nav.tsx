@@ -12,10 +12,12 @@ import { site } from "@/lib/site";
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const [menuPath, setMenuPath] = useState(pathname);
 
-  useEffect(() => {
+  if (pathname !== menuPath) {
+    setMenuPath(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -38,7 +40,7 @@ export function MobileNav() {
     <div className="ml-auto min-[1440px]:hidden">
       <button
         type="button"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-navy"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-navy"
         aria-expanded={open}
         aria-controls="site-menu"
         onClick={() => setOpen((current) => !current)}

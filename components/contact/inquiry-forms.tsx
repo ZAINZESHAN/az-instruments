@@ -27,10 +27,10 @@ import {
 type Status = "idle" | "sending" | "success" | "error" | "unavailable";
 
 const fieldClass =
-  "h-9 w-full rounded-lg border border-line bg-white px-2 text-[12px] font-normal text-navy outline-none transition-colors placeholder:text-navy/35 focus:border-blue disabled:cursor-not-allowed disabled:opacity-60 sm:h-11 sm:px-3 sm:text-sm";
+  "h-11 w-full rounded-lg border border-line bg-white px-3 text-base font-normal text-navy outline-none transition-colors placeholder:text-navy/35 focus:border-blue disabled:cursor-not-allowed disabled:opacity-60 sm:px-3 sm:text-sm";
 
 const heroFieldClass =
-  "h-9 w-full rounded-xl border border-transparent bg-white px-2 text-[12px] font-normal text-navy shadow-sm outline-none transition-colors placeholder:text-navy/40 focus:ring-2 focus:ring-white/70 disabled:cursor-not-allowed disabled:opacity-60 sm:h-12 sm:px-3.5 sm:text-sm [&:-webkit-autofill]:[-webkit-text-fill-color:#172B4D] [&:-webkit-autofill]:[box-shadow:inset_0_0_0_1000px_#ffffff]";
+  "h-11 w-full rounded-xl border border-transparent bg-white px-3 text-base font-normal text-navy shadow-sm outline-none transition-colors placeholder:text-navy/40 focus:ring-2 focus:ring-white/70 disabled:cursor-not-allowed disabled:opacity-60 sm:h-12 sm:px-3.5 sm:text-sm [&:-webkit-autofill]:[-webkit-text-fill-color:#172B4D] [&:-webkit-autofill]:[box-shadow:inset_0_0_0_1000px_#ffffff]";
 
 function Field({
   label,
@@ -46,7 +46,7 @@ function Field({
   tone?: "default" | "light";
 }) {
   return (
-    <label className={`grid justify-items-start gap-1 text-left text-[11px] leading-4 font-semibold sm:gap-2 sm:text-sm sm:leading-5 ${tone === "light" ? "text-white" : "text-navy"}`}>
+    <label className={`grid justify-items-start gap-1.5 text-left text-sm leading-5 font-semibold sm:gap-2 ${tone === "light" ? "text-white" : "text-navy"}`}>
       <span>
         {label}
         {optional ? (
@@ -88,7 +88,7 @@ function SuccessToast({ message }: { message: string }) {
         </span>
         <button
           type="button"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-navy/50 transition-colors hover:bg-ice hover:text-navy"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-navy/50 transition-colors hover:bg-ice hover:text-navy"
           aria-label="Dismiss"
           onClick={() => setOpen(false)}
         >
@@ -229,7 +229,7 @@ export function ContactInquiryForm() {
       <button
         type="submit"
         disabled={sending}
-        className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-blue px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-deep disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-blue px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-deep disabled:cursor-not-allowed disabled:opacity-60"
       >
         {sending ? "Sending…" : "Send message"}
       </button>
@@ -332,7 +332,7 @@ export function ProductInquiryForm() {
       <button
         type="submit"
         disabled={sending}
-        className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-blue px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-deep disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-blue px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-deep disabled:cursor-not-allowed disabled:opacity-60"
       >
         {sending ? "Sending…" : "Send product enquiry"}
       </button>
@@ -341,7 +341,7 @@ export function ProductInquiryForm() {
 }
 
 const submitClass =
-  "inline-flex h-10 w-full items-center justify-center rounded-lg bg-blue px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-deep disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex h-11 w-full items-center justify-center rounded-lg bg-blue px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-deep disabled:cursor-not-allowed disabled:opacity-60";
 
 export function QuoteInquiryForm() {
   const params = useSearchParams();
@@ -487,10 +487,10 @@ export function QuoteInquiryForm() {
           name="referenceFile"
           type="file"
           accept=".pdf,.jpg,.jpeg,.png,.xls,.xlsx,application/pdf,image/jpeg,image/png,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-          className="block w-full text-left text-[12px] font-normal text-navy file:mr-3 file:h-9 file:rounded-lg file:border-0 file:bg-ice file:px-3 file:text-[12px] file:font-semibold file:text-navy sm:text-sm"
+          className="block min-h-11 w-full text-left text-base font-normal text-navy file:mr-3 file:h-11 file:rounded-lg file:border-0 file:bg-ice file:px-3 file:text-sm file:font-semibold file:text-navy sm:text-sm"
           disabled={sending}
         />
-        <span className="text-[11px] leading-4 font-normal text-muted sm:text-xs">
+        <span className="text-sm leading-5 font-normal text-muted sm:text-xs">
           PDF, JPG, PNG, XLS, or XLSX. Maximum 5 MB. A selected file is sent with the request.
         </span>
       </Field>

@@ -15,7 +15,7 @@ import { pageSeo } from "@/lib/seo";
 
 const homeTitle = "Surgical Instrument Manufacturer in Pakistan | AZ Instruments";
 const homeDescription =
-  "AZ Instruments is a Sialkot-based manufacturer of dental, orthodontic, and orthopedic instruments. Explore our products and enquire about OEM and custom manufacturing.";
+  "AZ Instruments manufactures dental, orthodontic, and orthopedic instruments in Sialkot for OEM buyers.";
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },

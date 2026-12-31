@@ -27,7 +27,10 @@ export function ProductCard({ product }: { product: Product }) {
         </p>
         <p className="mt-1 text-xs text-muted">{groupName}</p>
         <h3 className="mt-2 line-clamp-2 min-h-12 text-[1.05rem] leading-6 font-bold tracking-tight text-navy">
-          <Link href={`/products/${product.slug}`} className="hover:text-blue">
+          <Link
+            href={`/products/${product.slug}`}
+            className="inline-flex min-h-11 items-center hover:text-blue"
+          >
             {product.name}
           </Link>
         </h3>
@@ -37,13 +40,13 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-5">
           <Link
             href={`/products/${product.slug}`}
-            className="text-sm font-semibold text-blue transition-colors hover:text-blue-deep"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-blue transition-colors hover:text-blue-deep"
           >
             View Details
           </Link>
           <Link
             href={quoteHref(product)}
-            className="text-sm font-semibold text-navy transition-colors hover:text-blue"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-navy transition-colors hover:text-blue"
           >
             Request a Quote
           </Link>

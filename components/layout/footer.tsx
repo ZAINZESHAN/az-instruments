@@ -1,8 +1,26 @@
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/analytics/cookie-consent";
 import { Container } from "@/components/layout/container";
-import { WhatsAppIcon } from "@/components/ui/icons";
+import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { footerDescription, navItems, site } from "@/lib/site";
+
+const socialLinks = [
+  {
+    href: "https://www.instagram.com/azinstruments.official/",
+    label: "Instagram",
+    icon: InstagramIcon,
+  },
+  {
+    href: "https://www.facebook.com/profile.php?id=61598202119376",
+    label: "Facebook",
+    icon: FacebookIcon,
+  },
+  {
+    href: "https://www.linkedin.com/in/az-instruments-290872459/",
+    label: "LinkedIn",
+    icon: LinkedInIcon,
+  },
+] as const;
 
 const footerLinks = navItems.filter((item) => item.href !== "/downloads");
 
@@ -15,6 +33,24 @@ export function Footer() {
           <p className="mt-4 max-w-sm text-sm leading-7 text-white/72">
             {footerDescription}
           </p>
+          <ul className="mt-5 flex flex-wrap items-center gap-2">
+            {socialLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.label}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-white/80 transition-colors hover:border-white/40 hover:text-white"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
         <div className="md:col-span-3">

@@ -180,15 +180,15 @@ export const catalogueGroups: CatalogueGroup[] = catalogueCategories.flatMap(
 export const categoryIllustrations = {
   dental: {
     src: `/images/${encodeURIComponent("Friedman Bone Rongeur 0194.jpg")}`,
-    alt: "Dental surgical instruments by AZ Instruments",
+    alt: "Friedman bone rongeur",
   },
   orthopedic: {
     src: `/images/${encodeURIComponent("Semb Bone Holding Forceps 0222.jpg")}`,
-    alt: "Orthopedic surgical instruments from Pakistan",
+    alt: "Semb bone holding forceps",
   },
   orthodontic: {
     src: `/images/${encodeURIComponent("Mathieu Ligature Plier 0179.jpg")}`,
-    alt: "Orthodontic pliers and cutters manufacturer",
+    alt: "Mathieu ligature plier",
   },
 } as const satisfies Record<
   CatalogueCategory["id"],

@@ -37,7 +37,7 @@ export function AboutPreview() {
           <div className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#10243f]">
             <Image
               src={image.src}
-              alt="Dental surgical instruments by AZ Instruments"
+              alt={image.alt}
               width={image.width}
               height={image.height}
               quality={100}

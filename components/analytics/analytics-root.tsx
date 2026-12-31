@@ -22,12 +22,12 @@ export function AnalyticsRoot() {
 
   useEffect(() => {
     if (canTrackAnalytics()) {
-      ensureMixpanelInitialized();
+      void ensureMixpanelInitialized();
     }
 
     function onConsent() {
       if (canTrackAnalytics()) {
-        ensureMixpanelInitialized();
+        void ensureMixpanelInitialized();
       }
     }
 

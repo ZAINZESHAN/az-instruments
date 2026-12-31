@@ -123,7 +123,7 @@ export function ProductCollection() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search by instrument name"
-          className="h-11 w-full rounded-lg border border-line bg-white px-3 text-sm text-navy outline-none placeholder:text-muted focus:border-blue lg:max-w-sm"
+          className="h-11 w-full rounded-lg border border-line bg-white px-3 text-base text-navy outline-none placeholder:text-muted focus:border-blue sm:text-sm lg:max-w-sm"
         />
         <div className="flex flex-wrap gap-2" role="group" aria-label="Category">
           {(
@@ -142,8 +142,8 @@ export function ProductCollection() {
               onClick={() => setCategory(id)}
               className={
                 category === id
-                  ? "rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white"
-                  : "rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy transition-colors hover:border-blue hover:text-blue"
+                  ? "inline-flex min-h-11 items-center rounded-full bg-navy px-4 text-sm font-semibold text-white"
+                  : "inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-navy transition-colors hover:border-blue hover:text-blue"
               }
             >
               {label}

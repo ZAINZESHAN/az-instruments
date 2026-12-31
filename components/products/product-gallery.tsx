@@ -179,7 +179,6 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
           >
             {images.map((image, index) => {
               const selected = index === activeIndex;
-              const label = getProductImageViewLabel(image.view);
               return (
                 <li key={image.src} className="shrink-0">
                   <button
@@ -188,6 +187,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
                     id={`${galleryId}-tab-${index}`}
                     aria-selected={selected}
                     aria-controls={`${galleryId}-panel`}
+                    aria-label={image.alt}
                     onClick={() => selectImage(index)}
                     className={cn(
                       "relative block h-[4.5rem] w-[4.5rem] overflow-hidden rounded-xl border bg-white transition-colors sm:h-20 sm:w-20",
@@ -198,12 +198,11 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
                   >
                     <Image
                       src={image.src}
-                      alt=""
+                      alt={image.alt}
                       fill
                       sizes="80px"
                       className="object-contain p-1.5"
                     />
-                    <span className="sr-only">{label}</span>
                   </button>
                 </li>
               );
@@ -314,7 +313,6 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
             <ul className="mt-3 flex justify-center gap-2 overflow-x-auto pb-1">
               {images.map((image, index) => {
                 const selected = index === activeIndex;
-                const label = getProductImageViewLabel(image.view);
                 return (
                   <li key={`zoom-${image.src}`} className="shrink-0">
                     <button
@@ -324,7 +322,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
                         "relative block h-14 w-14 overflow-hidden rounded-lg border bg-white",
                         selected ? "border-blue ring-2 ring-blue/30" : "border-white/40",
                       )}
-                      aria-label={label}
+                      aria-label={image.alt}
                       aria-pressed={selected}
                     >
                       <Image

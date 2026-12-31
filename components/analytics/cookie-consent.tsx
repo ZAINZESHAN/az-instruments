@@ -57,9 +57,9 @@ export function CookieConsent() {
     writeConsent(next);
     setForceOpen(false);
     if (next === "granted") {
-      ensureMixpanelInitialized();
+      void ensureMixpanelInitialized();
     } else {
-      optOutMixpanel();
+      void optOutMixpanel();
     }
   }
 
@@ -90,14 +90,14 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={() => save("denied")}
-            className="inline-flex h-10 items-center justify-center rounded-lg border border-line bg-white px-4 text-sm font-semibold text-navy hover:border-blue hover:text-blue"
+            className="inline-flex h-11 items-center justify-center rounded-lg border border-line bg-white px-4 text-sm font-semibold text-navy hover:border-blue hover:text-blue"
           >
             Decline
           </button>
           <button
             type="button"
             onClick={() => save("granted")}
-            className="inline-flex h-10 items-center justify-center rounded-lg bg-blue px-4 text-sm font-semibold text-white hover:bg-blue-deep"
+            className="inline-flex h-11 items-center justify-center rounded-lg bg-blue px-4 text-sm font-semibold text-white hover:bg-blue-deep"
           >
             Accept cookies
           </button>
@@ -111,7 +111,7 @@ export function CookieSettingsButton({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      className={className}
+      className={`inline-flex min-h-11 items-center ${className ?? ""}`.trim()}
       onClick={() => window.dispatchEvent(new Event("az-open-cookie-settings"))}
     >
       Cookie settings

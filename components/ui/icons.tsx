@@ -164,6 +164,32 @@ export function HandshakeIcon(props: IconProps) {
   );
 }
 
+export function InstagramIcon(props: IconProps) {
+  return (
+    <LineIcon {...props}>
+      <rect x="4" y="4" width="16" height="16" rx="4.5" />
+      <circle cx="12" cy="12" r="3.4" />
+      <circle cx="16.4" cy="7.6" r="0.7" fill="currentColor" stroke="none" />
+    </LineIcon>
+  );
+}
+
+export function FacebookIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" {...props}>
+      <path d="M14.2 8.2V6.7c0-.7.5-1.2 1.2-1.2h1.4V3h-2.3C12.3 3 11 4.5 11 6.6v1.6H9v2.7h2V21h3.2v-10.1h2.3l.4-2.7h-2.7Z" />
+    </svg>
+  );
+}
+
+export function LinkedInIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" {...props}>
+      <path d="M6.4 9.2H3.7V20h2.7V9.2ZM5 4a1.6 1.6 0 1 0 0 3.2A1.6 1.6 0 0 0 5 4Zm5.1 5.2H7.5V20h2.6v-5.6c0-1.5.3-2.9 2.1-2.9 1.8 0 1.8 1.7 1.8 3V20H16.6v-6.1c0-3-1.6-4.4-3.8-4.4-1.7 0-2.5.9-2.9 1.6h-.1V9.2Z" />
+    </svg>
+  );
+}
+
 export function WhatsAppIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" {...props}>
