@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { HashScroll } from "@/components/contact/hash-scroll";
 import { Container } from "@/components/layout/container";
 import { ButtonLink } from "@/components/ui/button-link";
 import { PinIcon, SupportIcon, WhatsAppIcon } from "@/components/ui/icons";
@@ -12,6 +13,9 @@ const mapQuery = encodeURIComponent(
 export function ContactPageContent() {
   return (
     <div className="bg-white">
+      <Suspense fallback={null}>
+        <HashScroll />
+      </Suspense>
       <section className="overflow-hidden bg-[#042848]">
         <Container className="grid min-w-0 items-center gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
           <div className="min-w-0">

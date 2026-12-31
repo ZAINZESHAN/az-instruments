@@ -11,7 +11,6 @@ import { PliersCollection } from "@/components/home/pliers-collection";
 import { QualityPreview } from "@/components/home/quality-preview";
 import { Trust } from "@/components/home/trust";
 import { WhyAz } from "@/components/home/why-az";
-import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
 import { pageSeo } from "@/lib/seo";
 
 const homeTitle = "Surgical Instrument Manufacturer in Pakistan | AZ Instruments";
@@ -41,7 +40,6 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <OrganizationJsonLd />
       <Hero />
       <Trust />
       <PliersCollection />

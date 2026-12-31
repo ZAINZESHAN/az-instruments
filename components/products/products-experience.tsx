@@ -21,8 +21,9 @@ export function ProductsExperience() {
             alt=""
             fill
             quality={100}
-            unoptimized
             sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
             className="scale-110 object-cover object-right blur-3xl"
           />
         </div>
@@ -44,10 +45,10 @@ export function ProductsExperience() {
             src={heroImage.src}
             alt={heroImage.alt}
             fill
-            priority
             quality={100}
-            unoptimized
-            sizes="(max-width: 1024px) 100vw, 60vw"
+            sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
             className="object-cover object-right"
           />
         </div>

@@ -4,6 +4,7 @@ import { CatalogPageView } from "@/components/analytics/catalog-page-view";
 import { Container } from "@/components/layout/container";
 import { ProductCard } from "@/components/products/product-card";
 import { ProductGallery } from "@/components/products/product-gallery";
+import { ProductBreadcrumbJsonLd, ProductJsonLd } from "@/components/seo/product-json-ld";
 import { ButtonLink } from "@/components/ui/button-link";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { getProductContent } from "@/lib/product-content";
@@ -83,6 +84,8 @@ export function ProductDetail({ product }: { product: Product }) {
 
   return (
     <div className="bg-white">
+      <ProductJsonLd product={product} />
+      <ProductBreadcrumbJsonLd product={product} />
       <CatalogPageView
         patternId={product.slug}
         patternName={product.name}

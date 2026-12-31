@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { AnalyticsRoot } from "@/components/analytics/analytics-root";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
 import { defaultOgImage } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${manrope.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white font-sans text-navy">
+        <OrganizationJsonLd />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-navy"

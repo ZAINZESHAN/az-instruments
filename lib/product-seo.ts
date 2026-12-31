@@ -10,6 +10,8 @@ import { products } from "@/lib/products";
  * - Where the factory has not yet confirmed what a listing is, or how same-name
  *   listings differ, the entry stays neutral and the product name is unchanged.
  *   See "Factory confirmation required" in the Stage 2A report.
+ * - The thirteen pliers and cutter listings named from their photographs use
+ *   unique titles and descriptions based on those names and existing views.
  *
  * `title` is optional. When omitted, the product name is used. The site title
  * template appends " | AZ Instruments".
@@ -285,43 +287,56 @@ const seo: Record<string, ProductSeo> = {
     description: `Schmieden Taylor Artery Forceps listing from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
   },
   "surgical-instrument-225ti": {
-    description: `Surgical instrument listing from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+    title: "Orthodontic Ligature Cutter",
+    description: `Ligature Cutter from AZ Instruments, an orthodontic cutter listing with its own product photograph.${ask}`,
   },
   "surgical-instrument-6yz7mt": {
-    description: `Surgical instrument listing from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+    title: "Distal End Cutter with Safety Hold",
+    description: `Distal End Cutter with Safety Hold from AZ Instruments, an orthodontic distal cutter listing.${ask}`,
   },
   "pliers-1": {
-    description: `Pliers listing 1 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+    title: "Three Jaw Pliers",
+    description: `Three Jaw Pliers from AZ Instruments, listed in the orthodontic pliers range with front, side, and packaging views.${ask}`,
   },
   "pliers-2": {
-    description: `Pliers listing 2 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+    title: "Adams Pliers",
+    description: `Adams Pliers from AZ Instruments, listed in the orthodontic pliers range with front, side, and packaging views.${ask}`,
   },
   "pliers-3": {
-    description: `Pliers listing 3 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+    title: "Distal End Cutter, Orthodontic Pliers",
+    description: `Distal End Cutter from AZ Instruments, orthodontic pliers listing with front, side, and packaging photographs.${ask}`,
   },
   "pliers-4": {
-    description: `Pliers listing 4 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+    title: "Weingart Pliers, Orthodontic Pliers",
+    description: `Weingart Pliers from AZ Instruments, orthodontic pliers listing with front, side, and packaging photographs.${ask}`,
   },
   "pliers-5": {
-    description: `Pliers listing 5 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+    title: "Ligature Cutter, Orthodontic Pliers",
+    description: `Ligature Cutter from AZ Instruments, orthodontic pliers listing with front, side, and packaging photographs.${ask}`,
   },
   "pliers-6": {
-    description: `Pliers listing 6 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+    title: "Bird Beak Pliers (No. 139)",
+    description: `Bird Beak Pliers (No. 139) from AZ Instruments, listed in the orthodontic pliers range with three catalogue views.${ask}`,
   },
   "pliers-7": {
-    description: `Pliers listing 7 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+    title: "Distal End Cutter, Angled",
+    description: `Distal End Cutter, Angled from AZ Instruments, orthodontic pliers listing with front, side, and packaging views.${ask}`,
   },
   "pliers-8": {
-    description: `Pliers listing 8 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+    title: "Hard Wire Cutter",
+    description: `Hard Wire Cutter from AZ Instruments, listed in the orthodontic pliers range with front, side, and packaging views.${ask}`,
   },
   "pliers-9": {
-    description: `Pliers listing 9 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+    title: "Weingart Pliers, Slim",
+    description: `Weingart Pliers, Slim from AZ Instruments, orthodontic pliers listing with front, side, and packaging photographs.${ask}`,
   },
   "pliers-10": {
-    description: `Pliers listing 10 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+    title: "Mathieu Needle Holder",
+    description: `Mathieu Needle Holder from AZ Instruments, listed with front, side, and packaging photographs.${ask}`,
   },
   "pliers-11": {
-    description: `Pliers listing 11 from AZ Instruments, Sialkot. Contact us to confirm the pattern and request a quotation.`,
+    title: "Hard Wire Cutter, Compact",
+    description: `Hard Wire Cutter, Compact from AZ Instruments, orthodontic listing with front, side, and packaging photographs.${ask}`,
   },
 };
 

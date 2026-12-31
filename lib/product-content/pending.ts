@@ -35,54 +35,54 @@ export const pendingContent = {
   },
   "surgical-instrument-225ti": {
     published: false,
-    pendingReason: "Website name is a placeholder (identificationStatus pending). Exact pattern not confirmed.",
+    pendingReason: "Named Ligature Cutter. Detailed copy is held until factory-confirmed pattern notes are added.",
   },
   "surgical-instrument-6yz7mt": {
     published: false,
-    pendingReason: "Website name is a placeholder (identificationStatus pending). Exact pattern not confirmed; also featured on the home page.",
+    pendingReason: "Named Distal End Cutter with Safety Hold. Detailed copy is held until factory-confirmed pattern notes are added.",
   },
   "pliers-1": {
     published: false,
-    pendingReason: "Temporary catalogue name 1. Original instrument name will be updated later.",
+    pendingReason: "Named Three Jaw Pliers. Detailed copy is held until factory-confirmed pattern notes are added.",
   },
   "pliers-2": {
     published: false,
-    pendingReason: "Temporary catalogue name 2. Original instrument name will be updated later.",
+    pendingReason: "Named Adams Pliers. Detailed copy is held until factory-confirmed pattern notes are added.",
   },
   "pliers-3": {
     published: false,
-    pendingReason: "Temporary catalogue name 3. Original instrument name will be updated later.",
+    pendingReason: "Named Distal End Cutter. Detailed copy is held until factory-confirmed pattern notes are added.",
   },
   "pliers-4": {
     published: false,
-    pendingReason: "Temporary catalogue name 4. Original instrument name will be updated later.",
+    pendingReason: "Named Weingart Pliers. Detailed copy is held until factory-confirmed pattern notes are added.",
   },
   "pliers-5": {
     published: false,
-    pendingReason: "Temporary catalogue name 5. Original instrument name will be updated later.",
+    pendingReason: "Named Ligature Cutter. Detailed copy is held until factory-confirmed pattern notes are added.",
   },
   "pliers-6": {
     published: false,
-    pendingReason: "Temporary catalogue name 6. Original instrument name will be updated later.",
+    pendingReason: "Named Bird Beak Pliers (No. 139). Detailed copy is held until factory-confirmed pattern notes are added.",
   },
   "pliers-7": {
     published: false,
-    pendingReason: "Temporary catalogue name 7. Original instrument name will be updated later.",
+    pendingReason: "Named Distal End Cutter, Angled. Detailed copy is held until factory-confirmed pattern notes are added.",
   },
   "pliers-8": {
     published: false,
-    pendingReason: "Temporary catalogue name 8. Original instrument name will be updated later.",
+    pendingReason: "Named Hard Wire Cutter. Detailed copy is held until factory-confirmed pattern notes are added.",
   },
   "pliers-9": {
     published: false,
-    pendingReason: "Temporary catalogue name 9. Original instrument name will be updated later.",
+    pendingReason: "Named Weingart Pliers, Slim. Detailed copy is held until factory-confirmed pattern notes are added.",
   },
   "pliers-10": {
     published: false,
-    pendingReason: "Temporary catalogue name 10. Original instrument name will be updated later.",
+    pendingReason: "Named Mathieu Needle Holder. Detailed copy is held until factory-confirmed pattern notes are added.",
   },
   "pliers-11": {
     published: false,
-    pendingReason: "Temporary catalogue name 11. Original instrument name will be updated later.",
+    pendingReason: "Named Hard Wire Cutter, Compact. Detailed copy is held until factory-confirmed pattern notes are added.",
   },
 } as const satisfies ProductContentMap;

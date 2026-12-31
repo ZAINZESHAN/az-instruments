@@ -3,14 +3,17 @@ import { PlaceholderPage } from "@/components/layout/placeholder-page";
 import { pageSeo } from "@/lib/seo";
 
 // Placeholder page: kept out of search results and the sitemap until real files are added.
+const description = "Catalogue downloads from AZ Instruments.";
+
 export const metadata: Metadata = {
   title: "Downloads",
+  description,
   robots: { index: false, follow: true },
-  openGraph: pageSeo({
+  ...pageSeo({
     title: "Downloads | AZ Instruments",
-    description: "Catalogue downloads from AZ Instruments.",
+    description,
     path: "/downloads",
-  }).openGraph,
+  }),
 };
 
 export default function DownloadsPage() {

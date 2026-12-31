@@ -3,8 +3,6 @@
  * Named files use the catalogue pattern shown in the photograph.
  * Studio images are named only when the pattern is confidently identified
  * against standard surgical/orthodontic catalogues.
- * Uncertain studio images use the customer-facing label "Surgical Instrument"
- * with identificationStatus "pending" (internal only; not shown as the product name).
  * Verified names use identificationStatus "verified" (default).
  * Exact duplicate photographs listed under two names are shown once.
  */
@@ -144,7 +142,7 @@ export function hasCatalogueGalleryViews(product: Product) {
 
 /**
  * Dedicated Pliers catalogue view.
- * Temporary names 1–11 match the supplied photo sets 1.1–11.3.
+ * Names match the supplied photo sets 1.1–11.3.
  * Each product keeps its own three images: .3 front, .2 side, .1 packaging.
  */
 export const plierProductSlugs = [
@@ -233,17 +231,32 @@ function item(draft: Draft): Product {
   };
 }
 
-function numberedPlier(n: number): Product {
+const plierProductNames = {
+  1: "Three Jaw Pliers",
+  2: "Adams Pliers",
+  3: "Distal End Cutter",
+  4: "Weingart Pliers",
+  5: "Ligature Cutter",
+  6: "Bird Beak Pliers (No. 139)",
+  7: "Distal End Cutter, Angled",
+  8: "Hard Wire Cutter",
+  9: "Weingart Pliers, Slim",
+  10: "Mathieu Needle Holder",
+  11: "Hard Wire Cutter, Compact",
+} as const;
+
+function numberedPlier(n: keyof typeof plierProductNames): Product {
   const id = String(n);
+  const name = plierProductNames[n];
   return item({
     slug: `pliers-${id}`,
-    name: id,
+    name,
     categoryId: "orthodontic",
     groupId: "orthodontic-pliers",
     images: productViews({
-      front: { file: `${id}.3.jpeg`, alt: `${id}.3` },
-      side: { file: `${id}.2.jpeg`, alt: `${id}.2` },
-      packaging: { file: `${id}.1.jpeg`, alt: `${id}.1` },
+      front: { file: `${id}.3.jpeg`, alt: `${name}, front view` },
+      side: { file: `${id}.2.jpeg`, alt: `${name}, side view` },
+      packaging: { file: `${id}.1.jpeg`, alt: `${name} packaging` },
     }),
   });
 }
@@ -838,11 +851,10 @@ export const products: Product[] = [
   }),
   item({
     slug: "surgical-instrument-225ti",
-    name: "Surgical Instrument",
+    name: "Ligature Cutter",
     categoryId: "orthodontic",
     groupId: "orthodontic-pliers",
-    identificationStatus: "pending",
-    images: [photo("Gemini_Generated_Image_225ti225ti225ti2.jpeg", "Surgical instrument")],
+    images: [photo("Gemini_Generated_Image_225ti225ti225ti2.jpeg", "Ligature cutter")],
   }),
   item({
     slug: "pin-and-ligature-cutter",
@@ -860,11 +872,10 @@ export const products: Product[] = [
   }),
   item({
     slug: "surgical-instrument-6yz7mt",
-    name: "Surgical Instrument",
+    name: "Distal End Cutter with Safety Hold",
     categoryId: "orthodontic",
     groupId: "orthodontic-pliers",
-    identificationStatus: "pending",
-    images: [photo("Gemini_Generated_Image_6yz7mt6yz7mt6yz7.jpeg", "Orthodontic surgical instrument")],
+    images: [photo("Gemini_Generated_Image_6yz7mt6yz7mt6yz7.jpeg", "Distal end cutter with safety hold")],
   }),
   item({
     slug: "double-action-wire-cutter-front",
